@@ -460,8 +460,8 @@ function init() {
 			if (props.dialogy) textbox.style.top = props.dialogy.value + '%';
 			if (props.drawHitboxes) mouseOptions.drawHitboxes = props.drawHitboxes.value;
 			if (props.lensflare) {
-				showLensflare = props.lensflare.value;
-				if (showLensflare) restoreSpecifiedSlots();
+				glareEnabled = props.lensflare.value;
+				if (spineData) applyGlareOpacity(spineData.skeleton.data);
 			}
 
 			// 监听模型分辨率设置
@@ -564,7 +564,6 @@ function reloadModel() {
 		bgm = null;
 	}
 	
-	slotsHidden = false;
 
 	// Stop all intro audio and clear related timeouts
 	introAudioIsPlaying = false;
@@ -675,8 +674,6 @@ function interactionLoad() {
 function load(dynamicBinaryPath, dynamicAtlasPath) {
 	spineData = loadSpineData(dynamicBinaryPath, dynamicAtlasPath, false);
 
-	// 在设置动画之前隐藏指定的骨骼
-	hideSpecifiedSlots();
 
 	// User Option to skip Intro Animation
 	if (introAnimation) {
@@ -714,6 +711,31 @@ function load(dynamicBinaryPath, dynamicAtlasPath) {
 	canvas.style.visibility = 'visible';
 }
 
+const GLARE_SLOTS = new Set([
+	"Intro_FX", "FX_B_reflection2", "FX_B_reflection3", "FX_B_reflection4",
+	"FX_B_hair_3", "FX_B_hair_14", "FX_B_hair_7", "FX_B_hair_10",
+	"FX_L_arm_1", "FX_L_arm_4", "FX_L_arm_2", "FX_L_arm_3",
+	"FX_R_arm_2", "FX_R_arm_5", "FX_R_arm_3", "FX_R_arm_4",
+	"FX_R_shoulder", "FX_R_shoulder3", "FX_R_shoulder2", "FX_R_shoulder4",
+	"FX_F_hair", "FX_F_hair4", "FX_F_hair2", "FX_F_hair3",
+	"FX_Sunlight", "FX_Sunlight2"
+]);
+const GLARE_OPACITY = 0.55;
+let glareEnabled = true;
+const originalGlareOpacity = new WeakMap();
+
+// Scale attachment opacity once so animated slot colors still control the light.
+function applyGlareOpacity(skeletonData) {
+	for (const skin of skeletonData.skins) {
+		for (const { slotIndex, attachment } of skin.getAttachments()) {
+			const slot = skeletonData.slots[slotIndex];
+			if (!GLARE_SLOTS.has(slot.name) || slot.blendMode !== 1 || !attachment.color) continue;
+			if (!originalGlareOpacity.has(attachment)) originalGlareOpacity.set(attachment, attachment.color.a);
+			attachment.color.a = originalGlareOpacity.get(attachment) * (glareEnabled ? GLARE_OPACITY : 0);
+		}
+	}
+}
+
 function loadSpineData(binaryPath, atlasPath, premultipliedAlpha) {
 	// Load the texture atlas from the AssetManager.
 	let atlas = assetManager.get(atlasPath);
@@ -727,6 +749,7 @@ function loadSpineData(binaryPath, atlasPath, premultipliedAlpha) {
 	// Set the scale to apply during parsing, parse the file, and create a new skeleton.
 	skeletonBinary.scale = 1;
 	let skeletonData = skeletonBinary.readSkeletonData(assetManager.get(binaryPath));
+	applyGlareOpacity(skeletonData);
 	let skeleton = new spine.Skeleton(skeletonData);
 	let bounds = calculateSetupPoseBounds(skeleton);
 
@@ -748,42 +771,6 @@ function calculateSetupPoseBounds(skeleton) {
 	return { offset: offset, size: size };
 }
 
-let showLensflare = false;
-let slotsHidden = false;
-
-function hideSpecifiedSlots() {
-	if (!showLensflare && spineData && spineData.skeleton) {
-		let foundSlots = 0;
-		
-		// 遍历并隐藏所有名称包含"FX"的骨骼（每次渲染都执行），排除指定的FX骨骼
-		const excludedSlots = ["FX_Shadow", "FX_Sunlight", "FX_Sunlight2", "FXR_shoulder", "FXR_arm_2", "FXL_arm_1", "FX_E_hair", "FX_Bracelet", "FX_B_hair_1", "FX_B_hair_2", "FX_B_hair_3", "FX_B_hair_4"];
-		for (let i = 0; i < spineData.skeleton.slots.length; i++) {
-			let slot = spineData.skeleton.slots[i];
-			if (slot.data.name.includes("FX") && !excludedSlots.includes(slot.data.name)) {
-				slot.setAttachment(null);
-				foundSlots++;
-			}
-		}
-		
-		// 只在首次执行时显示调试信息
-		// if (!slotsHidden) {
-		// 	console.log("成功隐藏 " + foundSlots + " 个包含FX的骨骼");
-		// 	slotsHidden = true;
-		// }
-	}
-}
-
-function restoreSpecifiedSlots() {
-	if (spineData && spineData.skeleton) {
-		slotsToHide.forEach(slotName => {
-			let slot = spineData.skeleton.findSlot(slotName);
-			if (slot && slot.data.attachmentName) {
-				slot.setAttachment(spineData.skeleton.getAttachment(slot.data.index, slot.data.attachmentName));
-			}
-		});
-	}
-}
-
 function render() {
     let now = Date.now() / 1000;
     let delta = now - lastFrameTime;
@@ -802,8 +789,6 @@ function render() {
         state.update(delta);
 		state.apply(skeleton);
 		
-		// 在渲染时检查并隐藏指定的骨骼
-		hideSpecifiedSlots();
 
         const pointX = TPoint.x;
         const pointY = TPoint.y;
