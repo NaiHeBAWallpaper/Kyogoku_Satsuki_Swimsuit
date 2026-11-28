@@ -49,7 +49,8 @@ const subtitleLocales = {
 	Chinese: 'zh-Hans',
 	TraditionalChinese: 'zh-Hant',
 	Japanese: 'ja',
-	Korean: 'ko'
+	Korean: 'ko',
+	Thai: 'th'
 };
 let isVoicelinePlaying = false;
 
@@ -67,21 +68,22 @@ const AUDIO_DETAIL = [
                 "先生は私の隣を歩いてくれた。"
             ],
             English: [
-                "Looking back, it has always been like that.",
-                "You have always walked right by my side, Sensei."
+                "Come to think of it, it's always been that way.",
+                "You've always stayed by my side."
             ],
             Chinese: [
                 "回想起来，一直都是这样呢。",
                 "老师总是陪伴并肩走在我的身旁。"
             ],
             TraditionalChinese: [
-                "回想起來，一直都是這樣呢。",
-                "老師總是陪伴並肩走在我的身旁。"
+                "回想起來，好像一直都是這樣呢。",
+                "老師總是走在我的身旁。"
             ],
             Korean: [
-                "과거로 돌아보면 항상 그랬습니다.",
-                "넌 항상 내 옆으로 걸어왔어, 선생님"
-            ]
+                "생각해 보니, 늘 그랬던 것 같아.",
+                "선생은 항상 내 옆에서 함께 걸어줬어."
+            ],
+            Thai: ["พอลองคิดดูแล้ว เหมือนจะเป็นแบบนั้นมาตลอดเลย","ครูคอยเดินเคียงข้าง ฉันอยู่เสมอ"]
         }
     },
     {
@@ -92,9 +94,9 @@ const AUDIO_DETAIL = [
                 "どんなことだって、文句も言わずに付き合ってくれた。"
             ],
             English: [
-                "No matter what selfish demands I made—",
-                "Even when I tried torturing you or hypnotizing you...",
-                "You stayed with me through all of it without a single complaint."
+                "Even when I acted as I pleased.",
+                "Even when I tortured you and hypnotized you.",
+                "Thank you... For always staying with me."
             ],
             Chinese: [
                 "无论我提出多任性的要求——",
@@ -102,15 +104,16 @@ const AUDIO_DETAIL = [
                 "无论什么事，你都毫无怨言地陪在我身边。"
             ],
             TraditionalChinese: [
-                "無論我提出多任性的要求——",
-                "即使是拷問你，或是試圖對你施加催眠……",
-                "無論什麼事，你都毫無怨言地陪在我身邊。"
+                "不管提出多麼任性的要求──",
+                "無論是拷問你，或是試著對你催眠。",
+                "無論什麼事，你都毫無怨言地陪著我。"
             ],
             Korean: [
-                "내가 어떤 이기적인 요구를 했든",
-                "내가 당신을 고문하거나 가면을 시키려고 했을 때에도...",
-                "한 번도 불만을 제기하지 않고 함께 지내셨죠."
-            ]
+                "내가 매번 제멋대로 굴어도,",
+                "당신을 고문하거나, 최면을 걸어도,",
+                "무슨 일이든, 불평하지 않고 함께 해주었어."
+            ],
+            Thai: ["ต่อให้ฉันจะ เอาแต่ใจอยู่ทุกครั้ง","จะทรมานคุณ หรือสะกดจิตใส่คุณ","ไม่ว่าจะเรื่องอะไร คุณก็ไม่บ่น และอยู่ด้วยกันเสมอ"]
         }
     },
     {
@@ -121,9 +124,9 @@ const AUDIO_DETAIL = [
                 "いつでも駆けつけてきてくれて、ありがとう。"
             ],
             English: [
-                "...Thank you for saying you would protect me.",
-                "Thank you for holding my hand whenever I was scared.",
-                "And thank you for always rushing to my side whenever I needed you."
+                "Thank you for saying you'll protect me.",
+                "Thank you for holding my hand when I was scared.",
+                "Thank you for being there whenever I needed you."
             ],
             Chinese: [
                 "……谢谢你跟我说会保护我。",
@@ -131,15 +134,16 @@ const AUDIO_DETAIL = [
                 "也谢谢你无论何时，总会在第一时间赶到我的身边。"
             ],
             TraditionalChinese: [
-                "……謝謝你跟我說會保護我。",
-                "謝謝你在我害怕的時候，牢牢握住我的手。",
-                "也謝謝你無論何時，總會在第一時間趕到我的身邊。"
+                "……謝謝你說會保護我。",
+                "謝謝你在我害怕的時候，握住我的手。",
+                "謝謝你無論何時，都會趕來我身邊。"
             ],
             Korean: [
-                "...나를 보호하겠다고 말한 것에 감사드립니다.",
-                "내가 무서워할 때마다 손을 잡고 주셔서 감사합니다.",
-                "그리고 당신을 필요로 할 때마다 항상 제 옆으로 서둘러 주셔서 감사합니다."
-            ]
+                "……나를 지켜준다고 말해줘서, 고마워.",
+                "무서워할 때 손을 잡아줘서 고마워.",
+                "언제든 달려와줘서 고마워."
+            ],
+            Thai: ["ขอบคุณที่บอกว่า จะปกป้องฉันนะ...","ขอบคุณที่จับมือฉัน ตอนที่ฉันกลัว","ขอบคุณที่รีบมาหา ไม่ว่าเมื่อไร"]
         }
     },
     {
@@ -149,21 +153,22 @@ const AUDIO_DETAIL = [
                 "これからも……よろしくね、先生。"
             ],
             English: [
-                "So—",
-                "Please continue to look after me... Sensei."
+                "So...",
+                "I will continue...to be in your care."
             ],
             Chinese: [
                 "所以——",
                 "今后……也请多指教了哦，老师。"
             ],
             TraditionalChinese: [
-                "所以——",
-                "今後……也請多指教了哦，老師。"
+                "所以──",
+                "今後也請你……多多指教囉，老師。"
             ],
             Korean: [
-                "그래서",
-                "제발 계속 나를 돌봐줘"
-            ]
+                "그러니까,",
+                "앞으로도…… 부탁할게, 선생."
+            ],
+            Thai: ["เพราะงั้น","ต่อจากนี้ก็... ฝากด้วยนะ ครู"]
         }
     }
 ];
@@ -288,7 +293,7 @@ function playVoiceline() {
 			track.play().catch(finish);
 
 			if (dialogBox) {
-				textbox.textContent = dialog[window.selectedLanguage][index];
+				textbox.textContent = getSubtitleText(dialog, window.selectedLanguage, index);
 				textbox.style.opacity = 1;
 			}
 		},
@@ -464,6 +469,16 @@ function setMouse(event) {
 	return { x: ax - canvas.width * positionX, y: ay - canvas.height * positionY };
 }
 
+function getSubtitleText(dialog, language, index) {
+	let text = dialog?.[language]?.[index];
+	if (text == null && language === 'Thai') {
+		language = 'English';
+		text = dialog?.[language]?.[index];
+	}
+	textbox.lang = subtitleLocales[language];
+	return text ?? "";
+}
+
 function updateSubtitleLanguage() {
 	let language = subtitleLanguagePreference;
 	if (language === 'auto') {
@@ -477,6 +492,8 @@ function updateSubtitleLanguage() {
 			language = 'Japanese';
 		} else if (primary === 'ko' || primary === 'korean' || primary === 'koreana') {
 			language = 'Korean';
+		} else if (primary === 'th' || primary === 'thai') {
+			language = 'Thai';
 		} else {
 			language = 'English';
 		}
@@ -486,7 +503,7 @@ function updateSubtitleLanguage() {
 	window.selectedLanguage = language;
 	textbox.lang = subtitleLocales[language];
 	const clip = currentTracks.at(-1);
-	if (dialogBox && clip) textbox.textContent = clip.dialog[language][clip.index];
+	if (dialogBox && clip) textbox.textContent = getSubtitleText(clip.dialog, language, clip.index);
 }
 
 function init() {
