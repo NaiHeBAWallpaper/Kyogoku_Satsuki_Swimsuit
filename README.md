@@ -1,3 +1,5 @@
+![Kyōgoku Satsuki (Swimsuit) wallpaper preview](assets/loading.jpg)
+
 # Kyōgoku Satsuki (Swimsuit)
 
 A Blue Archive web wallpaper for Wallpaper Engine.
